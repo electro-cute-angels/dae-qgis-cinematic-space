@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Video Mosaic</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toolbar" class="toolbar" role="banner">
+    <span class="toolbar-title">>> digital native 25</span>
+    <button id="toolbar-hide" class="icon-button" type="button" aria-label="Hide toolbar">
+      <span aria-hidden="true">X</span>
+    </button>
+  </div>
+
+  <main class="stage" role="application">
+    <div id="canvas" class="canvas" aria-live="polite">
+      <div id="canvas-inner" class="canvas-inner"></div>
+      <div id="pointer-layer" class="pointer-layer" aria-hidden="true"></div>
+    </div>
+    <div class="canvas-hud">
+      <div class="zoom-group" role="group" aria-label="Canvas zoom controls">
+        <button id="zoom-out" type="button" aria-label="Zoom out">-</button>
+        <span id="zoom-level" aria-live="polite">100%</span>
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-reset" type="button" aria-label="Reset zoom">Reset</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="control-drawer" class="control-drawer" hidden>
+    <form id="upload-form">
+      <label class="upload-label" for="media">Upload Video or Image</label>
+      <input id="media" name="media" type="file" accept="video/*,image/*" required>
+      <button type="submit">Upload</button>
+    </form>
+
+    <div class="selected-info" id="selected-info">
+      <h2>Selection</h2>
+      <div id="selection-details" class="selection-details">
+        <p>No media selected</p>
+      </div>
+      <button id="delete-selected" type="button" disabled>Delete media</button>
+    </div>
+
+    <div class="instructions">
+      <h2>Shortcuts</h2>
+      <ul>
+        <li>Drag tiles to move, resize from the handle.</li>
+        <li>Scroll to zoom, right-click for depth tools.</li>
+        <li>Press <kbd>H</kbd> to toggle the toolbar when hidden.</li>
+      </ul>
+    </div>
+  </div>
+
+  <button id="control-toggle" class="control-toggle" type="button" aria-label="Toggle controls" aria-expanded="false">
+    <span aria-hidden="true">...</span>
+  </button>
+
+  <template id="context-menu-template">
+    <div class="context-menu">
+      <button data-action="front">Bring to front</button>
+      <button data-action="forward">Bring forward</button>
+      <button data-action="backward">Send backward</button>
+      <button data-action="back">Send to back</button>
+      <div class="menu-divider" role="separator"></div>
+      <button data-action="toggle-mute" data-requires="video">Toggle sound</button>
+      <button data-action="remove">Delete media</button>
+    </div>
+  </template>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
