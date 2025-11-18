@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --text: #f7f7f7;
+  --muted: #9b9b9b;
+  --accent: #f7f7f7;
+  --strip-gap: 8vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.strip-header h1 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.strip-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  letter-spacing: 0.15em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.strip-header nav a:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.strip-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--strip-gap);
+  padding: var(--strip-gap) 0;
+  overflow: hidden;
+}
+
+.strip {
+  position: relative;
+  overflow: hidden;
+  height: clamp(140px, 22vh, 320px);
+}
+
+.strip-track {
+  display: flex;
+  gap: clamp(24px, 5vw, 64px);
+  width: max-content;
+  animation: strip-scroll var(--duration, 60s) linear infinite;
+}
+
+.strip-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.strip video {
+  display: block;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  object-fit: cover;
+  filter: grayscale(0.05) contrast(1.05);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s ease;
+}
+
+.strip video:hover {
+  transform: scale(1.04);
+}
+
+.strip-empty {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+@keyframes strip-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --strip-gap: 6vh;
+  }
+
+  .strip-header {
+    padding: 1rem 1.25rem;
+    letter-spacing: 0.2em;
+  }
+
+  .strip-track {
+    gap: clamp(16px, 8vw, 48px);
+  }
+}

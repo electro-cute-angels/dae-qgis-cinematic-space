@@ -10,6 +10,7 @@ A lightweight Node.js web service that lets multiple users build a shared mosaic
 - Zoom controls plus shared cursor indicators to see collaborators' activity
 - Layer controls to bring tiles forward/back or send to front/back, plus remove or mute videos
 - Minimal chrome with a hideable toolbar and floating controls for uploads and zoom
+- Alternate `/strips` view that stitches videos into endlessly scrolling strips
 - Health check endpoint (`/healthz`) for Render readiness probes
 
 > ⚠️ Uploads are stored on the local filesystem (`uploads/`). On Render free instances the disk resets on deploy or restart. For persistence, attach a [Persistent Disk](https://docs.render.com/persistent-disks) or plug in an external object store (e.g., S3) and adapt `src/server.js`.

@@ -159,6 +159,10 @@ app.get('/healthz', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
+app.get('/strips', (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'strips.html'));
+});
+
 app.get('/api/state', (_req, res) => {
   res.json(canvasState);
 });
