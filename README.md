@@ -13,7 +13,7 @@ A lightweight Node.js web service that lets multiple users build a shared mosaic
 - Alternate `/strips` view that stitches videos into endlessly scrolling strips
 - Health check endpoint (`/healthz`) for Render readiness probes
 
-> ⚠️ Uploads are stored on the local filesystem (`uploads/`). On Render free instances the disk resets on deploy or restart. For persistence, attach a [Persistent Disk](https://docs.render.com/persistent-disks) or plug in an external object store (e.g., S3) and adapt `src/server.js`.
+> ⚠️ Both uploaded media and the live canvas state are stored under the `uploads/` directory (state lives in `uploads/canvas-state.json`). On Render free instances the disk resets on deploy or restart. For persistence, attach a [Persistent Disk](https://docs.render.com/persistent-disks) or plug in an external object store (e.g., S3) and adapt `src/server.js`.
 
 ## Getting Started Locally
 
@@ -53,7 +53,7 @@ npm start
 2. **Environment Variables**
    - None required by default. Add `PORT` if you want to override Render’s provided port.
 3. **Persistent Storage (Recommended)**
-   - In Render dashboard, attach a Persistent Disk mounted at `/opt/render/project/src/uploads` to keep uploaded media between deploys.
+   - In Render dashboard, attach a Persistent Disk mounted at `/opt/render/project/src/uploads` so both media files and `uploads/canvas-state.json` survive deploys.
 4. **Deployment**
    - Trigger deploy. Render will install dependencies and start the server using `npm start`.
 

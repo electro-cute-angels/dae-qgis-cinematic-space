@@ -13,15 +13,11 @@ const io = new Server(server, {
 
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const DATA_DIR = path.join(__dirname, '..', 'data');
-const STATE_FILE = path.join(DATA_DIR, 'canvas-state.json');
+const STATE_FILE = path.join(UPLOAD_DIR, 'canvas-state.json');
+const LEGACY_STATE_FILE = path.join(__dirname, '..', 'data', 'canvas-state.json');
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-}
-
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
 const storage = multer.diskStorage({
@@ -47,7 +43,19 @@ const canvasState = {
 
 let persistTimer = null;
 
+function migrateLegacyStateFile() {
+  if (fs.existsSync(STATE_FILE)) return;
+  if (!fs.existsSync(LEGACY_STATE_FILE)) return;
+  try {
+    fs.copyFileSync(LEGACY_STATE_FILE, STATE_FILE);
+    console.log('Migrated legacy canvas state to uploads/canvas-state.json');
+  } catch (error) {
+    console.error('Failed to migrate legacy state file:', error);
+  }
+}
+
 function loadCanvasState() {
+  migrateLegacyStateFile();
   if (!fs.existsSync(STATE_FILE)) return;
   try {
     const raw = fs.readFileSync(STATE_FILE, 'utf8');
